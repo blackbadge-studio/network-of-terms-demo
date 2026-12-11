@@ -10,7 +10,7 @@
     <div class="code">
       <CopyButton
         :text="code"
-        label="search.copyUri"
+        label="widget.copyCode"
         class="code__copy"
       />
       <pre><code>{{ code }}</code></pre>

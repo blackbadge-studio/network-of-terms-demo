@@ -52,6 +52,7 @@
 
     <nav
       v-if="selectedUri && paths.some(path => path.length > 0)"
+      ref="pathsEl"
       class="browse__paths"
       :aria-label="t('browse.paths')"
     >
@@ -130,6 +131,7 @@ import {browseNodes, hasBrowseApi, PathStep, resolvePaths, supportsHierarchy} fr
 import BrowseTree from './browse/BrowseTree.vue';
 import BrowseDetail from './browse/BrowseDetail.vue';
 import {ChildrenState, ROOT} from './browse/tree';
+import {showTogether} from '../scroll';
 
 const {t, locale} = useI18n();
 const route = useRoute();
@@ -165,6 +167,7 @@ const pathsTruncated = ref(false);
 const pathLabel = ref<string | null>(null);
 let pathRequest = 0;
 const treeRef = ref<InstanceType<typeof BrowseTree> | null>(null);
+const pathsEl = ref<HTMLElement | null>(null);
 
 async function load(uri: string) {
   if (!sourceUri.value) {
@@ -268,7 +271,10 @@ async function openAt(uri: string) {
     }
   }
   syncUrl();
-  treeRef.value?.focusUri(uri);
+  // The page shows the path and the term's place in the tree together. Left to the browser, the focus alone
+  // would bring the term to the middle of the window and push the path, which stands above the tree, out of view.
+  const row = await treeRef.value?.focusUri(uri, {preventScroll: true});
+  showTogether(pathsEl.value ?? row?.closest('.browse__tree'), row);
 }
 
 let syncing = false;

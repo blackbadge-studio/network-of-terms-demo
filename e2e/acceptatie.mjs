@@ -280,8 +280,12 @@ class Stage {
   /** Scrolls to the element and frames it. */
   async show(target, ms = 1300) {
     await this.page.evaluate(() => window.__acceptatie?.clear()).catch(() => {});
-    const loc = await this.reveal(target);
-    const box = await loc.boundingBox();
+    await this.frame(await this.reveal(target), ms);
+  }
+
+  /** Frames the element where it stands, without moving the page: for what has to be seen as the page shows it. */
+  async frame(target, ms = 1300) {
+    const box = await this.loc(target).boundingBox();
     if (box) {
       const bottom = Math.min(box.y + box.height, VIEWPORT.height - 76);
       await this.page.evaluate(rect => window.__acceptatie?.box(rect), {x: box.x, y: box.y, width: box.width, height: bottom - box.y});
@@ -806,7 +810,7 @@ const SCENARIOS = {
   },
 
   'ZI-13': {
-    checked: 'De pagina Hiërarchie toont bovenaan het pad “kleding › ondergoed › onderbroeken” en de boom staat open op die plaats, met onderbroeken gekozen; een klik op een stap van het pad kiest die term in de boom.',
+    checked: 'De pagina Hiërarchie opent met het pad “kleding › ondergoed › onderbroeken” en de plaats van de term in de boom samen in beeld; de boom staat open op die plaats, met onderbroeken gekozen; een klik op een stap van het pad kiest die term in de boom.',
     async run(s) {
       const uri = s.param('term');
       await s.open();
@@ -823,10 +827,22 @@ const SCENARIOS = {
       s.check(now.paths.length === 1 && now.paths[0].join(' › ') === 'kleding › ondergoed › onderbroeken', `Het pad is “${now.paths.map(path => path.join(' › ')).join(' | ')}”.`);
       s.check(sameSet(now.selected, [uri]), 'In de boom is onderbroeken niet de gekozen term.');
       s.check(['kleding', 'ondergoed'].every(label => now.open.includes(label)), `De boom staat niet open tot bij de term (open: ${now.open.join(', ')}).`);
-      await s.step('Bovenaan staat het pad van het topbegrip tot de term');
-      await s.show('.browse__paths', 1700);
+      // The arrival is measured as the page stands, before the recording moves anything: the path and the term's
+      // row in the tree are in the window together.
+      const row = `[role="treeitem"][data-uri="${uri}"] > .tree__row`;
+      const arrival = await s.page.evaluate((selector) => {
+        const inWindow = (element) => {
+          const rect = element.getBoundingClientRect();
+          return rect.top >= 0 && rect.bottom <= window.innerHeight;
+        };
+        return {path: inWindow(document.querySelector('.browse__paths')), row: inWindow(document.querySelector(selector)), scrolled: Math.round(window.scrollY)};
+      }, row);
+      s.check(arrival.path, `Bij aankomst staat het pad niet in beeld: de pagina staat ${arrival.scrolled} px naar beneden, op de boom.`);
+      s.check(arrival.row, 'Bij aankomst staat het pad in beeld, maar de plaats van de term in de boom niet.');
+      await s.step('De pagina opent met het pad van het topbegrip tot de term, en de boom eronder');
+      await s.frame('.browse__paths', 1700);
       await s.step('De boom staat open op die plaats: kleding, ondergoed, onderbroeken');
-      await s.show(`[role="treeitem"][data-uri="${uri}"] > .tree__row`, 1600);
+      await s.frame(row, 1600);
       await s.step('Elke stap van het pad is aanklikbaar: klik op “ondergoed”');
       await s.click(s.page.locator('.browse__path .browse__crumb', {hasText: 'ondergoed'}));
       await s.page.waitForFunction(() => document.querySelector('.browse__path li[aria-current]')?.textContent.trim() === 'ondergoed', null, {timeout: 30_000});
@@ -1196,7 +1212,7 @@ const SCENARIOS = {
   },
 
   'DO-02': {
-    checked: 'De integratiegids heeft voorbeeldvragen met de knop Uitvoeren voor zoeken in één bron, in meerdere bronnen en opzoeken op URI; een uitgevoerde vraag geeft termen terug. Deels: “Laten kiezen” en “Bewaren” hebben geen vraag; de volledige documentatie volgt in het beheerportaal.',
+    checked: 'De integratiegids heeft voorbeeldvragen met de knop Uitvoeren voor zoeken in één bron, in meerdere bronnen en opzoeken op URI; een uitgevoerde vraag geeft termen terug, met hun naam in elke taal die de vraag opvraagt. Deels: “Laten kiezen” en “Bewaren” hebben geen vraag; de volledige documentatie volgt in het beheerportaal.',
     async run(s) {
       await s.open();
       const steps = await s.page.evaluate(() => [...document.querySelectorAll('.guide__step')].map(step => ({
@@ -1228,7 +1244,12 @@ const SCENARIOS = {
       s.check(json.data?.terms?.length === 1 && entry.result?.__typename, 'De uitgevoerde voorbeeldvraag gaf geen antwoord van de bron.');
       await s.show(response, 1200);
       s.check(entry.result.terms?.length > 0, `De voorbeeldvraag van stap ${one.title.replace(/^(\d+) /, '$1, “')}” komt leeg terug: ${entry.source?.name ?? 'de bron'} geeft geen enkele term voor “${one.code.match(/query:\s*"([^"]+)"/)?.[1]}” (${entry.result.__typename}).`);
-      await s.step('Het antwoord van de API staat eronder', 300);
+      // A question that asks the names in several languages has to show them: a term with a name in each of them.
+      const asked = (one.code.match(/languages:\s*\[([^\]]*)\]/)?.[1] ?? '').split(/[\s,]+/).filter(Boolean);
+      const named = (term, language) => term.prefLabel?.find?.(label => label.language === language && label.value)?.value;
+      const inEach = entry.result.terms.find(term => asked.every(language => named(term, language)));
+      s.check(asked.length === 0 || inEach, `De voorbeeldvraag vraagt de namen in ${asked.join(' en ')}, maar geen enkele term in het antwoord heeft een naam in elk van die talen.`);
+      await s.step(asked.length > 1 ? `Het antwoord van de API staat eronder, elke naam met zijn taal: ${asked.map(language => `“${named(inEach, language)}” (${language})`).join(', ')}` : 'Het antwoord van de API staat eronder', 300);
       await s.show(response, 1800);
     },
   },
@@ -1338,7 +1359,7 @@ const SCENARIOS = {
   },
 
   'DO-07': {
-    checked: 'De statuspagina legt boven de lijst van bronnen uit wat de status betekent, en legt uit hoe er gemeten wordt (hoe vaak, en wanneer een dag als bereikbaar telt); die uitleg over de metingen moet ook boven de lijst staan.',
+    checked: 'De statuspagina legt boven de lijst van bronnen uit wat de status betekent, hoe er gemeten wordt (hoe vaak, en wanneer een dag als bereikbaar telt) en wat de kleuren van de dagen betekenen.',
     async run(s) {
       await s.open();
       await s.page.waitForSelector('.uptime__source', {timeout: 50_000});
@@ -1348,17 +1369,23 @@ const SCENARIOS = {
         const above = element => Boolean(element && list.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_PRECEDING);
         const lead = document.querySelector('.page__lead');
         const how = document.querySelector('.uptime__how');
-        return {lead: text(lead), leadAbove: above(lead), how: text(how), howAbove: above(how), legend: text(document.querySelector('.uptime__legend'))};
+        const legend = document.querySelector('.uptime__legend');
+        return {lead: text(lead), leadAbove: above(lead), how: text(how), howAbove: above(how), legend: text(legend), legendAbove: above(legend)};
       });
       s.check(page.lead.length > 80 && /bereikbaar/.test(page.lead) && page.leadAbove, 'Boven de lijst staat geen uitleg over de status.');
       s.check(/minuten/.test(page.how) && /bereikbaar/.test(page.how), 'De pagina legt niet uit hoe er gemeten wordt.');
+      s.check(['Bereikbaar', 'Deels bereikbaar', 'Niet bereikbaar', 'Niet gemeten'].every(meaning => page.legend.includes(meaning)), `De legende noemt niet elke kleur van de dagen: “${page.legend}”.`);
       await s.step('Boven de lijst: wat de status van een bron zegt');
       await s.show('.page__lead', 1800);
       await s.show('.uptime__banner', 900);
-      await s.step(page.howAbove ? 'De uitleg over de metingen' : 'De uitleg over de metingen staat helemaal onderaan, onder de lijst van bronnen', 500);
-      await s.show('.uptime__legend', 900);
+      await s.step(page.howAbove ? 'Ook boven de lijst: hoe er gemeten wordt, en wanneer een dag als bereikbaar telt' : 'De uitleg over de metingen staat helemaal onderaan, onder de lijst van bronnen', 500);
       await s.show('.uptime__how', 2400);
       s.check(page.howAbove, 'De uitleg over de metingen (“Elke 5 minuten stellen we elke bron één testvraag…”, wanneer een dag als bereikbaar telt) staat onder de lijst van bronnen, niet erboven; boven de lijst staat alleen de inleiding over de status.');
+      await s.step(page.legendAbove ? 'En wat de kleuren van de dagen betekenen' : 'De legende van de kleuren staat onder de lijst van bronnen', 300);
+      await s.show('.uptime__legend', 1300);
+      s.check(page.legendAbove, 'De betekenis van de kleuren (de legende) staat onder de lijst van bronnen, niet erboven.');
+      await s.step('Daarna volgt de lijst: per bron een rij dagen in die kleuren', 300);
+      await s.show(s.page.locator('.uptime__source').first(), 1600);
     },
   },
 };

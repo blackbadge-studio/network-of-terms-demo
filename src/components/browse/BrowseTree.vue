@@ -77,10 +77,10 @@ const focusedUri = ref<string | null>(null);
 
 const visibleItems = () => Array.from(treeEl.value?.querySelectorAll<HTMLElement>('[role="treeitem"]') ?? []);
 
-function focusItem(item: HTMLElement | undefined) {
+function focusItem(item: HTMLElement | undefined, options?: FocusOptions) {
   if (item) {
     focusedUri.value = item.dataset.uri ?? null;
-    item.focus();
+    item.focus(options);
   }
 }
 
@@ -144,9 +144,13 @@ function onKeydown(event: KeyboardEvent) {
   }
 }
 
-/** Focus a node after it has been revealed (e.g. after expanding a path). */
-function focusUri(uri: string) {
-  nextTick(() => focusItem(visibleItems().find(item => item.dataset.uri === uri)));
+/** Focus a node after it has been revealed (e.g. after expanding a path); resolves with its row in the tree. */
+function focusUri(uri: string, options?: FocusOptions) {
+  return nextTick(() => {
+    const item = visibleItems().find(candidate => candidate.dataset.uri === uri);
+    focusItem(item, options);
+    return item?.querySelector<HTMLElement>('.tree__row') ?? null;
+  });
 }
 defineExpose({focusUri});
 </script>

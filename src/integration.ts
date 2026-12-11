@@ -38,9 +38,9 @@ export const QUERIES = {
 }`,
   languages: `{
   terms(
-    sources: ["http://vocab.getty.edu/tgn"]
-    query: "Ypres"
-    languages: [nl, fr]
+    sources: ["https://vtmk.data.momu.be/id/100001"]
+    query: "hoed"
+    languages: [nl, en]
     limit: 2
   ) {
     source { name inLanguage }
@@ -126,7 +126,7 @@ export interface Guide {
 export const GUIDE: Record<'nl' | 'en', Guide> = {
   nl: {
     title: 'Integratiegids',
-    lead: 'Zo koppel je een collectiebeheersysteem of website aan het Vlaams Termennetwerk. Zeven stappen, elk met een voorbeeld dat je hier meteen kunt uitvoeren.',
+    lead: 'Zo koppel je een collectiebeheersysteem of website aan het Vlaams Termennetwerk. Zeven stappen, met voorbeelden die je hier meteen kunt uitvoeren.',
     address: 'Alle vragen gaan als GraphQL naar één adres. Je stuurt een POST met JSON; op deze testomgeving heb je geen sleutel nodig, en elke website mag de API aanroepen.',
     steps: [
       {
@@ -217,7 +217,7 @@ export const GUIDE: Record<'nl' | 'en', Guide> = {
   },
   en: {
     title: 'Integration guide',
-    lead: 'How to connect a collection management system or website to the Vlaams Termennetwerk. Seven steps, each with an example you can run right here.',
+    lead: 'How to connect a collection management system or website to the Vlaams Termennetwerk. Seven steps, with examples you can run right here.',
     address: 'Every question goes as GraphQL to one address. You send a POST with JSON; this test environment needs no key, and any website may call the API.',
     steps: [
       {

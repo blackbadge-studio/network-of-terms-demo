@@ -34,6 +34,20 @@ export function holdAtTop(find: () => Element | null | undefined, options: {forM
 }
 
 /**
+ * Shows two things that belong together, the first above the second (the path to a term and the term in the
+ * tree): the first comes to the top of the window. When they are too far apart for one window, the page moves on
+ * just far enough to show the second. The page stays where it is when both are in view already.
+ */
+export function showTogether(first: Element | null | undefined, second: Element | null | undefined) {
+  const top = (first ?? second)?.getBoundingClientRect().top;
+  const bottom = (second ?? first)?.getBoundingClientRect().bottom;
+  if (top === undefined || bottom === undefined || (top >= 0 && bottom <= window.innerHeight)) {
+    return;
+  }
+  window.scrollBy({top: Math.max(top - TOP_GAP, bottom + TOP_GAP - window.innerHeight)});
+}
+
+/**
  * For a scroll the visitor caused (pressing search): returns a function that glides the element to the top of
  * the window, and says whether the page was long enough to get it there. Call it when the element appears, and
  * again once its content has arrived if it could not get there. It does nothing once the visitor has moved the

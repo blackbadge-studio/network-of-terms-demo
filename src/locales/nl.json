@@ -62,16 +62,16 @@
     "subtitle": "Zoek termen, personen en plaatsen in Vlaamse en internationale terminologiebronnen",
     "tabSearch": "Zoeken met woorden",
     "tabLookup": "Zoeken met URI",
-    "placeholderUri": "Bijvoorbeeld: http://vocab.getty.edu/aat/300033618",
+    "placeholderUri": "Bijvoorbeeld: https://vtmk.data.momu.be/id/105471",
     "helpUri": "Bijvoorbeeld",
     "examplesUri": [
       {
-        "uri": "http://vocab.getty.edu/aat/300046300",
-        "label": "foto’s"
+        "uri": "https://vtmk.data.momu.be/id/105471",
+        "label": "hoeden"
       },
       {
-        "uri": "http://data.bibliotheken.nl/id/thes/p068230656",
-        "label": "Hella Haasse"
+        "uri": "https://data.rkd.nl/artists/26402",
+        "label": "James Ensor"
       },
       {
         "uri": "http://www.wikidata.org/entity/Q749",
@@ -199,7 +199,8 @@
     "EVENT_pl": "Gebeurtenissen"
   },
   "widget": {
-    "navLabel": "Zoekwidget"
+    "navLabel": "Zoekwidget",
+    "copyCode": "Kopieer code"
   },
   "theme": {
     "label": "Weergave",

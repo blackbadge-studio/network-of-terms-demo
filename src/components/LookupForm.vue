@@ -123,14 +123,17 @@
   </TheHome>
 
   <div class="container">
-    <LookupResult :uri="submittedUri" />
+    <LookupResult
+      ref="result"
+      :uri="submittedUri"
+    />
   </div>
 </template>
 
 <script lang="ts" setup>
 import {computed, ref} from 'vue';
 import {useI18n} from 'vue-i18n';
-import {useRoute, useRouter} from 'vue-router';
+import {NavigationFailureType, isNavigationFailure, useRoute, useRouter} from 'vue-router';
 import {MagnifyingGlassIcon} from '@heroicons/vue/16/solid';
 import state from '../store';
 import {useTheme} from '../theme';
@@ -146,9 +149,10 @@ const submittedUri = (route.query.uri as string) ?? '';
 const uri = ref(submittedUri);
 const uriInput = ref<HTMLInputElement | null>(null);
 const uriError = ref(false);
+const result = ref<InstanceType<typeof LookupResult> | null>(null);
 const examples = computed(() => tm('search.examplesUri') as {uri: string, label: string}[]);
 
-function onSubmit() {
+async function onSubmit() {
   uriError.value = !uri.value.trim();
   if (uriError.value) {
     uriInput.value?.focus();
@@ -156,7 +160,13 @@ function onSubmit() {
   }
   state.loading = true;
   state.searchedAt = Date.now();
-  router.replace({name: 'lookup', query: {uri: uri.value.trim()}});
+  const failure = await router.replace({name: 'lookup', query: {uri: uri.value.trim()}});
+  // The same URI again: the address does not change, so no new page ends the wait. The result that stands
+  // asks again.
+  if (isNavigationFailure(failure, NavigationFailureType.duplicated)) {
+    await result.value?.searchAgain();
+    state.loading = false;
+  }
 }
 </script>
 

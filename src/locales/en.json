@@ -62,16 +62,16 @@
     "subtitle": "Search terms, persons and places across Flemish and international terminology sources",
     "tabSearch": "Search terms",
     "tabLookup": "Look up term",
-    "placeholderUri": "For example: http://vocab.getty.edu/aat/300033618",
+    "placeholderUri": "For example: https://vtmk.data.momu.be/id/105471",
     "helpUri": "For example",
     "examplesUri": [
       {
-        "uri": "http://vocab.getty.edu/aat/300046300",
-        "label": "photographs"
+        "uri": "https://vtmk.data.momu.be/id/105471",
+        "label": "hats"
       },
       {
-        "uri": "http://data.bibliotheken.nl/id/thes/p068230656",
-        "label": "Hella Haasse"
+        "uri": "https://data.rkd.nl/artists/26402",
+        "label": "James Ensor"
       },
       {
         "uri": "http://www.wikidata.org/entity/Q749",
@@ -199,7 +199,8 @@
     "EVENT_pl": "Events"
   },
   "widget": {
-    "navLabel": "Search widget"
+    "navLabel": "Search widget",
+    "copyCode": "Copy code"
   },
   "theme": {
     "label": "Appearance",

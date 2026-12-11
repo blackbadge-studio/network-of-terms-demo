@@ -136,4 +136,19 @@ const state = computed(() => {
 });
 
 const retry = () => execute({cachePolicy: 'network-only'});
+
+/**
+ * The visitor pressed search without changing the URI: the address stays the same, so this component is not
+ * built anew. It asks again, as a retry does, and glides to the result as after any search.
+ */
+async function searchAgain() {
+  state_.searchedAt = 0;
+  const glide = glideToTop(() => sectionEl.value);
+  const arrived = glide();
+  await retry();
+  if (!arrived) {
+    nextTick(glide);
+  }
+}
+defineExpose({searchAgain});
 </script>

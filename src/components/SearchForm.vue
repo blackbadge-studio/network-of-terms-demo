@@ -180,6 +180,7 @@
 
   <div class="container">
     <SearchResults
+      ref="results"
       :q="submitted.q"
       :datasets="submitted.datasets"
       :genres="submitted.genres"
@@ -191,7 +192,7 @@
 <script lang="ts" setup>
 import {useI18n} from 'vue-i18n';
 import {computed, ref, watch} from 'vue';
-import {useRoute, useRouter} from 'vue-router';
+import {NavigationFailureType, isNavigationFailure, useRoute, useRouter} from 'vue-router';
 import {MagnifyingGlassIcon} from '@heroicons/vue/16/solid';
 import state from '../store';
 import {isTypeGenre} from '../genres';
@@ -212,6 +213,7 @@ const qInput = ref<HTMLInputElement | null>(null);
 const qError = ref(false);
 const sourcesError = ref(false);
 const pickerOpen = ref(false);
+const results = ref<InstanceType<typeof SearchResults> | null>(null);
 
 const fromUrl = route.query.datasets as string;
 state.selectedDatasets = fromUrl ? fromUrl.split(',') : [];
@@ -246,7 +248,7 @@ watch(() => state.selectedDatasets.length, (length) => {
   }
 });
 
-function onSubmit() {
+async function onSubmit() {
   qError.value = !q.value.trim();
   sourcesError.value = state.selectedDatasets.length === 0;
   if (qError.value) {
@@ -267,7 +269,13 @@ function onSubmit() {
   if (state.selectedGenres.length > 0) {
     query.genres = state.selectedGenres.join(',');
   }
-  router.replace({name: 'home', query});
+  const failure = await router.replace({name: 'home', query});
+  // The same search again: the address does not change, so no new page ends the wait. The results that stand
+  // ask their sources again.
+  if (isNavigationFailure(failure, NavigationFailureType.duplicated)) {
+    await results.value?.searchAgain();
+    state.loading = false;
+  }
 }
 </script>
 

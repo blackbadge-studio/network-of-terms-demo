@@ -211,7 +211,7 @@ const languageOptions = computed(() => {
   return [locale.value, ...offered.filter(code => code !== locale.value).sort((a, b) => name(a).localeCompare(name(b), locale.value))];
 });
 
-const {data, isFetching: isSearching, error: searchError} = useQuery<TermsQueryResult>({
+const {data, isFetching: isSearching, error: searchError, execute} = useQuery<TermsQueryResult>({
   query: TERMS_QUERY,
   variables: computed(() => ({
     sources: searched.value ?? [],
@@ -301,4 +301,21 @@ function closeDetail() {
   opener?.focus();
   opener = null;
 }
+
+/**
+ * The visitor pressed search without changing anything: the address stays the same, so this component is not
+ * built anew. It asks the sources again, past the cache, and glides to the results as after any search.
+ */
+async function searchAgain() {
+  state.searchedAt = 0;
+  selected.value = null;
+  data.value = null;
+  const glide = glideToTop(() => sectionEl.value);
+  const arrived = glide();
+  await execute({cachePolicy: 'network-only'});
+  if (!arrived) {
+    nextTick(glide);
+  }
+}
+defineExpose({searchAgain});
 </script>

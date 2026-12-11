@@ -46,6 +46,19 @@
       <h2 class="uptime__heading">
         {{ t('status.perSource', {n: slots.length}) }}
       </h2>
+      <!-- What is measured and what the colours mean stands above the list: it is read before the bars. -->
+      <p class="uptime__how">
+        {{ t('status.how', {minutes: Math.round(summary.pollingIntervalSeconds / 60), since: summary.measuredSince ? day(summary.measuredSince) : '–'}) }}
+      </p>
+      <div class="uptime__legend">
+        <span><i class="uptime__swatch is-up" /> {{ t('status.legendUp') }}</span>
+        <span><i class="uptime__swatch is-degraded" /> {{ t('status.legendDegraded') }}</span>
+        <span><i class="uptime__swatch is-down" /> {{ t('status.legendDown') }}</span>
+        <span><i class="uptime__swatch is-none" /> {{ t('status.legendNone') }}</span>
+      </div>
+      <p class="uptime__hint">
+        {{ t('status.clickHint') }}
+      </p>
       <ul class="uptime__list">
         <li
           v-for="source in summary.sources"
@@ -206,19 +219,7 @@
         </li>
       </ul>
 
-      <div class="uptime__legend">
-        <span><i class="uptime__swatch is-up" /> {{ t('status.legendUp') }}</span>
-        <span><i class="uptime__swatch is-degraded" /> {{ t('status.legendDegraded') }}</span>
-        <span><i class="uptime__swatch is-down" /> {{ t('status.legendDown') }}</span>
-        <span><i class="uptime__swatch is-none" /> {{ t('status.legendNone') }}</span>
-      </div>
-
-      <p class="uptime__hint">
-        {{ t('status.clickHint') }}
-      </p>
-
-      <p class="uptime__how">
-        {{ t('status.how', {minutes: Math.round(summary.pollingIntervalSeconds / 60), since: summary.measuredSince ? day(summary.measuredSince) : '–'}) }}
+      <p class="uptime__feed">
         <a :href="feedUrl">{{ t('status.feed') }}</a>
       </p>
     </template>
@@ -426,7 +427,7 @@ const day = (date: string) => new Intl.DateTimeFormat(locale.value, {day: 'numer
 .uptime__totals dd { margin: var(--s-1) 0 0; font-size: var(--fs-2xl); font-weight: 600; font-variant-numeric: tabular-nums; }
 
 .uptime__heading { font-size: var(--fs-xl); margin: var(--s-6) 0 var(--s-3); }
-.uptime__list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--vtn-border); border-radius: 0.75rem; background: var(--vtn-surface); }
+.uptime__list { list-style: none; margin: var(--s-4) 0 0; padding: 0; border: 1px solid var(--vtn-border); border-radius: 0.75rem; background: var(--vtn-surface); }
 .uptime__source { padding: var(--s-4) var(--s-5); }
 .uptime__source + .uptime__source { border-top: 1px solid var(--vtn-border); }
 .uptime__row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s-2) var(--s-4); }
@@ -468,15 +469,16 @@ const day = (date: string) => new Intl.DateTimeFormat(locale.value, {day: 'numer
 .uptime__ticks-axis { display: flex; justify-content: space-between; margin-top: calc(var(--s-2) * -1); font-size: var(--fs-xs); color: var(--vtn-muted); font-variant-numeric: tabular-nums; }
 .uptime__day-note { font-size: var(--fs-sm); color: var(--vtn-muted); }
 .uptime__day code { font-size: var(--fs-xs); overflow-wrap: anywhere; }
-.uptime__hint { margin-top: var(--s-3); font-size: var(--fs-sm); color: var(--vtn-muted); }
+.uptime__hint { margin-top: var(--s-2); font-size: var(--fs-sm); color: var(--vtn-muted); }
 
 .uptime__meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-1) var(--s-4); margin: var(--s-2) 0 0; font-size: var(--fs-xs); color: var(--vtn-muted); }
 .uptime__meta span:last-child { font-family: var(--vtn-mono); overflow-wrap: anywhere; }
 
-.uptime__legend { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin-top: var(--s-4); font-size: var(--fs-sm); color: var(--vtn-text-2); }
+.uptime__legend { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin-top: var(--s-3); font-size: var(--fs-sm); color: var(--vtn-text-2); }
 .uptime__legend span { display: inline-flex; align-items: center; gap: var(--s-2); }
 .uptime__swatch { width: 0.75rem; height: 0.75rem; border-radius: 2px; }
-.uptime__how { margin-top: var(--s-4); max-width: 46rem; font-size: var(--fs-sm); color: var(--vtn-muted); }
+.uptime__how { max-width: 46rem; font-size: var(--fs-sm); color: var(--vtn-text-2); }
+.uptime__feed { margin-top: var(--s-4); font-size: var(--fs-sm); }
 .uptime__loading { margin-top: var(--s-5); color: var(--vtn-muted); }
 
 @media (max-width: 40rem) {
