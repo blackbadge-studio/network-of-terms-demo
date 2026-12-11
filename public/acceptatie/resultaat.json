@@ -1,0 +1,226 @@
+{
+  "ranAt": "2026-12-11T07:30:42.880Z",
+  "site": "https://vlaams-termennetwerk-ui-production-zi7ngv.laravel.cloud",
+  "tests": {
+    "BC-09": {
+      "ok": true,
+      "title": "Informatie over beschikbaarheid",
+      "checked": "Elke bron op de statuspagina heeft een rij dagen met per gemeten dag haar beschikbaarheid; een klik op een dag opent de metingen (controles) van die dag.",
+      "seconds": 14.6,
+      "video": "/acceptatie/BC-09.mp4"
+    },
+    "ZI-01": {
+      "ok": true,
+      "title": "Vrij zoeken op term of naam",
+      "checked": "Het woord “jurk” typen en zoeken in de modethesaurus van MoMu geeft de termen onder die bron, elk met een omschrijving; avondjurken en cocktailjurken staan erbij (als alternatief label van avondjaponnen en cocktailjaponnen).",
+      "seconds": 19.5,
+      "video": "/acceptatie/ZI-01.mp4"
+    },
+    "ZI-02": {
+      "ok": true,
+      "title": "Zoeken op labels in verschillende talen",
+      "checked": "Zoeken op het Engelse “dress” vindt de jurken die ook op “jurk” gevonden worden; in het Engels getoond blijkt dat ze allemaal “dress” in hun Engelse naam hebben.",
+      "seconds": 23.8,
+      "video": "/acceptatie/ZI-02.mp4"
+    },
+    "ZI-03": {
+      "ok": true,
+      "title": "Taalkeuze of taalfallback",
+      "checked": "Met de taalwissel op EN staan de namen van de termen in het Engels; een omschrijving die de bron alleen in het Nederlands heeft, blijft Nederlands en krijgt het label “NL”.",
+      "seconds": 18,
+      "video": "/acceptatie/ZI-03.mp4"
+    },
+    "ZI-04": {
+      "ok": true,
+      "title": "Alle bronnen of een eigen selectie",
+      "checked": "Met “Alles” gekozen antwoordt elke bron in een eigen blok; met één bron gekozen komt er alleen een blok van die bron. De keuze staat telkens in het adres.",
+      "seconds": 26.6,
+      "video": "/acceptatie/ZI-04.mp4"
+    },
+    "ZI-05": {
+      "ok": true,
+      "title": "Zoeken op URI",
+      "checked": "In het tabblad “Zoeken met URI” geeft de URI van de test de term “onderbroeken”, met zijn omschrijving, zijn URI en zijn bredere en nauwere termen.",
+      "seconds": 15.1,
+      "video": "/acceptatie/ZI-05.mp4"
+    },
+    "ZI-06": {
+      "ok": true,
+      "title": "Filteren op bron",
+      "checked": "Met twee bronnen gekozen komen er resultaten uit beide; na het weghalen van één bron en opnieuw zoeken blijven alleen de resultaten van de andere bron over.",
+      "seconds": 19.3,
+      "video": "/acceptatie/ZI-06.mp4"
+    },
+    "ZI-07": {
+      "ok": true,
+      "title": "Filteren op resultaatstype",
+      "checked": "Zonder type staan er bij “Rubens” ook concepten, plaatsen en gebeurtenissen; met het type Personen aangevinkt tonen Wikidata en RKDartists alleen personen, onder wie Pieter Paul Rubens.",
+      "seconds": 22,
+      "video": "/acceptatie/ZI-07.mp4"
+    },
+    "ZI-08": {
+      "ok": true,
+      "title": "Resultaten per bron",
+      "checked": "De resultaten staan in een blok per bron; elk blok heeft de naam van de bron en haar aantal resultaten, en dat aantal klopt met de termen in het blok.",
+      "seconds": 15.7,
+      "video": "/acceptatie/ZI-08.mp4"
+    },
+    "ZI-09": {
+      "ok": true,
+      "title": "Bronvermelding bij elk resultaat",
+      "checked": "Elk resultaat staat in het blok van zijn bron, met in de kop de naam van de bron en de bronhouder; ook de detailweergave van een term toont de bron en de bronhouder. (De bron staat in de kop van het blok, niet op elke kaart apart.)",
+      "seconds": 15.9,
+      "video": "/acceptatie/ZI-09.mp4"
+    },
+    "ZI-10": {
+      "ok": true,
+      "title": "Detailweergave van een resultaat",
+      "checked": "Een klik op de naam van een term opent zijn detailpagina, met de naam, de omschrijving, de URI en de verwante termen.",
+      "seconds": 15.3,
+      "video": "/acceptatie/ZI-10.mp4"
+    },
+    "ZI-11": {
+      "ok": false,
+      "title": "Beschikbare metadata tonen",
+      "checked": "Rubens opzoeken met zijn Wikidata-URI toont de gegevens die de bron over de persoon heeft: geboren, overleden, beroep en nationaliteit.",
+      "seconds": 12.5,
+      "video": "/acceptatie/ZI-11.mp4",
+      "error": "Bij Pieter Paul Rubens toont de pagina wel naam, omschrijving en alternatieve labels, maar niet: geboren, overleden, beroep, nationaliteit."
+    },
+    "ZI-12": {
+      "ok": true,
+      "title": "Bredere, nauwere en gerelateerde termen",
+      "checked": "Onder de term staan een bredere term en een lijst nauwere termen, allemaal links; een klik op een nauwere term opent die term, die op zijn beurt naar de eerste terugverwijst als bredere term.",
+      "seconds": 14.7,
+      "video": "/acceptatie/ZI-12.mp4"
+    },
+    "ZI-13": {
+      "ok": true,
+      "title": "Het hiërarchische pad",
+      "checked": "De pagina Hiërarchie toont bovenaan het pad “kleding › ondergoed › onderbroeken” en de boom staat open op die plaats, met onderbroeken gekozen; een klik op een stap van het pad kiest die term in de boom.",
+      "seconds": 21.7,
+      "video": "/acceptatie/ZI-13.mp4"
+    },
+    "ZI-14": {
+      "ok": true,
+      "title": "URI’s kopiëren",
+      "checked": "Elk resultaat heeft een knop “Kopieer URI”; een klik zet het webadres van de term in het klembord (nagelezen uit het klembord en geplakt in het zoekveld) en de knop meldt “Gekopieerd”.",
+      "seconds": 16.8,
+      "video": "/acceptatie/ZI-14.mp4"
+    },
+    "ZI-15": {
+      "ok": true,
+      "title": "Doorklikken naar de originele bron",
+      "checked": "“Bekijk bij bron” opent een nieuw tabblad op de website van de bronhouder, en die pagina toont de term.",
+      "seconds": 20.9,
+      "video": "/acceptatie/ZI-15.mp4"
+    },
+    "ZI-16": {
+      "ok": true,
+      "title": "Duidelijke meldingen bij fouten en time-outs",
+      "checked": "Bij een onzinwoord in alle bronnen krijgt elke bron haar eigen melding: “Geen resultaten”, of “Niet bereikbaar” of “Time-out” met uitleg als ze niet antwoordt (dat laatste alleen nagekeken als het zich tijdens de run voordoet).",
+      "seconds": 16.5,
+      "video": "/acceptatie/ZI-16.mp4"
+    },
+    "ZI-17": {
+      "ok": true,
+      "title": "Vlaamse huisstijl, terminologie, contact",
+      "checked": "Het menu rechtsboven biedt de vormgevingen aan (het aantal uit de lijst); een gekozen vormgeving wordt toegepast en blijft bewaard na het herladen van de pagina. Deels: de definitieve vormgeving kiest meemoo.",
+      "seconds": 14.5,
+      "video": "/acceptatie/ZI-17.mp4"
+    },
+    "AI-01": {
+      "ok": true,
+      "title": "Zoekvraag naar één of meer bronnen",
+      "checked": "De stap Zoeken van de integratiegids heeft een voorbeeldvraag aan meerdere bronnen met de knop Uitvoeren; het antwoord van de API verschijnt eronder, met een antwoord per gevraagde bron.",
+      "seconds": 16.6,
+      "video": "/acceptatie/AI-01.mp4"
+    },
+    "AI-02": {
+      "ok": true,
+      "title": "Per registratieveld de bronnen bepalen",
+      "checked": "In de configurator van de zoekwidget kies je bronnen en een type; de code eronder krijgt die bronnen en dat type mee, en de voorbeeldwidget zoekt alleen in de gekozen bronnen en toont alleen dat type.",
+      "seconds": 25.8,
+      "video": "/acceptatie/AI-02.mp4"
+    },
+    "AI-03": {
+      "ok": true,
+      "title": "Termen laten kiezen door de gebruiker",
+      "checked": "In de zoekwidget (voorbeeld van een beheersysteem) “Rubens” zoeken en bij een resultaat op “Kies” klikken vult het veld Vervaardiger met de gekozen term: zijn naam, zijn bron en zijn URI.",
+      "seconds": 24.7,
+      "video": "/acceptatie/AI-03.mp4"
+    },
+    "AI-04": {
+      "ok": true,
+      "title": "De gekozen URI bewaren",
+      "checked": "De stap Bewaren van de integratiegids toont een voorbeeld van wat een systeem bewaart: de URI, de naam (label), de bron, het type en de taal.",
+      "seconds": 15.5,
+      "video": "/acceptatie/AI-04.mp4"
+    },
+    "MO-01": {
+      "ok": true,
+      "title": "Status op de bronnenpagina",
+      "checked": "Elke bron op de bronnenpagina toont “Beschikbaar” of “Niet beschikbaar”; de datum en het uur van de laatste controle staan in de tekst die verschijnt als je de status aanwijst (niet zichtbaar zonder aanwijzen).",
+      "seconds": 16,
+      "video": "/acceptatie/MO-01.mp4"
+    },
+    "MO-02": {
+      "ok": true,
+      "title": "Foutmelding per bron na een zoekactie",
+      "checked": "Na een zoekactie in alle bronnen heeft elke bron haar eigen blok met haar aantal resultaten, of met een melding als ze niets vond of niet antwoordde.",
+      "seconds": 25.5,
+      "video": "/acceptatie/MO-02.mp4"
+    },
+    "MO-05": {
+      "ok": true,
+      "title": "Registratie van responstijden en fouttypes",
+      "checked": "Een klik op een dag van een bron toont elke meting van die dag met tijdstip, status (gelukt of mislukt) en responstijd; mislukte controles staan in een tabel met tijdstip en duur. Deels: het soort fout is niet nagekeken (volgens de lijst nog niet bewaard).",
+      "seconds": 18.9,
+      "video": "/acceptatie/MO-05.mp4"
+    },
+    "DO-02": {
+      "ok": false,
+      "title": "Voorbeeldrequests",
+      "checked": "De integratiegids heeft voorbeeldvragen met de knop Uitvoeren voor zoeken in één bron, in meerdere bronnen en opzoeken op URI; een uitgevoerde vraag geeft termen terug. Deels: “Laten kiezen” en “Bewaren” hebben geen vraag; de volledige documentatie volgt in het beheerportaal.",
+      "seconds": 23,
+      "video": "/acceptatie/DO-02.mp4",
+      "error": "De voorbeeldvraag van stap 3, “Talen” komt leeg terug: Thesaurus of Geographic Names geeft geen enkele term voor “Ypres” (TranslatedTerms)."
+    },
+    "DO-03": {
+      "ok": true,
+      "title": "Uitleg over bronselectie",
+      "checked": "De stap “Per veld de bronnen kiezen” legt uit hoe een systeem per veld de bronnen kiest en heeft een voorbeeldvraag die de bronnen ophaalt; uitgevoerd geeft ze de bronnen met hun URI en naam. Deels: de volledige documentatie volgt in het beheerportaal.",
+      "seconds": 18.1,
+      "video": "/acceptatie/DO-03.mp4"
+    },
+    "DO-04": {
+      "ok": true,
+      "title": "Uitleg over zoeken op term",
+      "checked": "De stap Zoeken legt uit hoe je met een woord zoekt in één of meer bronnen en heeft een voorbeeldvraag met een zoekwoord; uitgevoerd geeft ze termen terug. Deels: de volledige documentatie volgt in het beheerportaal.",
+      "seconds": 20,
+      "video": "/acceptatie/DO-04.mp4"
+    },
+    "DO-05": {
+      "ok": true,
+      "title": "Uitleg over zoeken op URI",
+      "checked": "De stap “Opnieuw opzoeken” legt uit hoe je een bewaarde URI opnieuw opvraagt en heeft een voorbeeldvraag met URI’s; uitgevoerd geeft ze de term van de bekende URI en een melding voor de onbekende. Deels: de volledige documentatie volgt in het beheerportaal.",
+      "seconds": 18,
+      "video": "/acceptatie/DO-05.mp4"
+    },
+    "DO-06": {
+      "ok": true,
+      "title": "Uitleg over foutmeldingen",
+      "checked": "De veelgestelde vragen leggen de twee foutmeldingen uit die een bron in de resultaten kan krijgen (niet bereikbaar: ServerError; niet op tijd: TimeoutError), en de stap “Fouten verwerken” van de integratiegids legt elke foutnaam uit.",
+      "seconds": 22.3,
+      "video": "/acceptatie/DO-06.mp4"
+    },
+    "DO-07": {
+      "ok": false,
+      "title": "Uitleg over bronstatus",
+      "checked": "De statuspagina legt boven de lijst van bronnen uit wat de status betekent, en legt uit hoe er gemeten wordt (hoe vaak, en wanneer een dag als bereikbaar telt); die uitleg over de metingen moet ook boven de lijst staan.",
+      "seconds": 15,
+      "video": "/acceptatie/DO-07.mp4",
+      "error": "De uitleg over de metingen (“Elke 5 minuten stellen we elke bron één testvraag…”, wanneer een dag als bereikbaar telt) staat onder de lijst van bronnen, niet erboven; boven de lijst staat alleen de inleiding over de status."
+    }
+  }
+}
