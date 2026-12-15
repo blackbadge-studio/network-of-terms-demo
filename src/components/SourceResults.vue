@@ -35,11 +35,15 @@
       </template>
     </div>
 
+    <!-- An empty answer is not a failure: say so, and say what the source is about, so it is clear why. -->
     <p
       v-else-if="state === 'none'"
-      class="source__notice"
+      class="source__notice source__notice--none"
     >
-      {{ t('search.termsFound', 0) }}
+      {{ t(genres.length > 0 ? 'search.noneInSourceFiltered' : 'search.noneInSource', {q}) }}
+      <template v-if="entry.source.description">
+        <strong>{{ t('search.aboutSource') }}</strong> {{ entry.source.description }}
+      </template>
     </p>
 
     <div

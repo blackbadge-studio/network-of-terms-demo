@@ -493,7 +493,7 @@ export class VtnSearchElement extends HTMLElement {
         ${state === 'ok'
           ? `<ul class="terms">${terms.map(term => this.term(term, entry)).join('')}</ul>`
           : state === 'none'
-            ? ''
+            ? `<p class="source__notice">${escape(format(m.noneInSource, {q: this.query.trim()}))}${entry.source.description ? ` <strong>${escape(m.aboutSource)}</strong> ${escape(entry.source.description)}` : ''}</p>`
             : `<p class="source__notice">${escape('terms' in entry.result ? '' : entry.result.message.split('\n')[0].slice(0, 160))}</p>`}
       </article>`;
   }

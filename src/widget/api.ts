@@ -37,6 +37,8 @@ export interface WidgetSource {
   name: string;
   alternateName: string | null;
   mainEntityOfPage?: string | null;
+  /** What the source is about; only with the results, for a source that has none. */
+  description?: string;
   /** Only on the sources list, where the widget reads the names of the genres it was given. */
   genres?: WidgetGenre[];
   /** Only on the sources list: the languages the source offers labels in. */
@@ -70,7 +72,7 @@ const SOURCES_QUERY = `query WidgetSources ($genres: [ID]) {
 
 const TERMS_QUERY = `query WidgetTerms ($sources: [ID]!, $query: String!, $languages: [Language!], $genres: [ID], $limit: Int) {
   terms (sources: $sources query: $query languages: $languages genres: $genres limit: $limit) {
-    source { uri name alternateName mainEntityOfPage }
+    source { uri name alternateName mainEntityOfPage description }
     result {
       ... on TranslatedTerms {
         terms {

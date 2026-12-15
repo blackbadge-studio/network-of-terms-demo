@@ -395,6 +395,7 @@ a.chip:hover, button.chip:hover { border-color: var(--vtn-primary); background: 
   padding: var(--s-3) var(--s-4); border-radius: var(--r-md); border: 1px solid var(--vtn-border);
   background: var(--vtn-surface-2); font-size: var(--fs-sm); color: var(--vtn-text-2);
 }
+.source__notice--none { display: block; line-height: 1.55; }
 .source__notice--error { background: var(--vtn-danger-bg); border-color: #f1c6c2; }
 .source__notice--timeout { background: var(--vtn-warn-bg); border-color: #efd9a3; }
 .term-list { display: grid; gap: var(--s-3); }
