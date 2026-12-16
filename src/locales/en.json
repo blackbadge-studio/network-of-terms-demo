@@ -143,6 +143,8 @@
     "responseTime_": "Response time",
     "noneInSource": "This source answered, but has no term with “{q}”.",
     "noneInSourceFiltered": "This source answered, but has no term with “{q}” within the chosen type or subject.",
+    "unknownInSource": "So we do not know whether this source has a term with “{q}”.",
+    "uriUnknown": "The source answered, but does not know this URI. Check the address; the source may also have removed the term.",
     "aboutSource": "What does it hold?",
     "noSearchYet": "Response times appear after a search.",
     "typesLabel": "Type",

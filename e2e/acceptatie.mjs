@@ -926,7 +926,7 @@ const SCENARIOS = {
       s.check(blocks.length === count, `Er zijn ${count} bronnen, maar ${blocks.length} meldingen.`);
       for (const block of blocks) {
         if (block.state === 'none') {
-          s.check(block.label === 'Geen resultaten' && block.notice.includes('geen termen gevonden'), `${block.name} meldt “${block.label}” / “${block.notice}”.`);
+          s.check(block.label === 'Geen resultaten' && block.notice.includes('heeft geen term met'), `${block.name} meldt “${block.label}” / “${block.notice}”.`);
         } else {
           s.check(['error', 'timeout'].includes(block.state), `${block.name} gaf resultaten of geen melding voor een onzinwoord (${block.label}).`);
           s.check(['Niet bereikbaar', 'Time-out'].includes(block.label) && block.notice.length > 20, `${block.name} heeft geen duidelijke foutmelding: “${block.label}” / “${block.notice}”.`);

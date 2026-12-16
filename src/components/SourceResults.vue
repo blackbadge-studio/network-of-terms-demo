@@ -60,7 +60,7 @@
       role="status"
     >
       <ExclamationTriangleIcon class="icon" />
-      <span>{{ t('api.' + errorType, t('api.Error')) }}</span>
+      <span>{{ t('api.' + errorType, t('api.Error')) }}. {{ t('search.unknownInSource', {q}) }}</span>
       <router-link :to="{name: 'faq1', hash: `#${errorType}`}">
         {{ t('search.whyError') }}
       </router-link>

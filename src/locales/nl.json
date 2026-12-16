@@ -143,6 +143,8 @@
     "responseTime_": "Reactietijd",
     "noneInSource": "Deze bron antwoordde, maar heeft geen term met “{q}”.",
     "noneInSourceFiltered": "Deze bron antwoordde, maar heeft geen term met “{q}” binnen het gekozen type of onderwerp.",
+    "unknownInSource": "Of deze bron een term met “{q}” heeft, weten we dus niet.",
+    "uriUnknown": "De bron antwoordde, maar kent deze URI niet. Controleer het adres; het kan ook dat de bron de term verwijderd heeft.",
     "aboutSource": "Wat vind je er wel?",
     "noSearchYet": "Reactietijden verschijnen na een zoekopdracht.",
     "typesLabel": "Type",

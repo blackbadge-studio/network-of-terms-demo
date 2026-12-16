@@ -494,7 +494,8 @@ export class VtnSearchElement extends HTMLElement {
           ? `<ul class="terms">${terms.map(term => this.term(term, entry)).join('')}</ul>`
           : state === 'none'
             ? `<p class="source__notice">${escape(format(m.noneInSource, {q: this.query.trim()}))}${entry.source.description ? ` <strong>${escape(m.aboutSource)}</strong> ${escape(entry.source.description)}` : ''}</p>`
-            : `<p class="source__notice">${escape('terms' in entry.result ? '' : entry.result.message.split('\n')[0].slice(0, 160))}</p>`}
+            // The API's own message is technical and in English: it goes in the tooltip.
+            : `<p class="source__notice" title="${escape('terms' in entry.result ? '' : entry.result.message.split('\n')[0].slice(0, 160))}">${escape(format(state === 'timeout' ? m.sourceSlow : m.sourceDown, {q: this.query.trim()}))}</p>`}
       </article>`;
   }
 

@@ -35,7 +35,7 @@
             v-if="state !== 'none'"
             class="icon"
           />
-          {{ t('api.' + entry.result.__typename, t('api.Error')) }}
+          {{ state === 'none' ? t('search.uriUnknown') : t('api.' + entry.result.__typename, t('api.Error')) }}
         </p>
       </article>
     </template>
